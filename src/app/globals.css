@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-color: #000000;
+  --font-montserrat: 'Montserrat', sans-serif;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: #FFFFFF;
+  font-family: var(--font-montserrat);
+  overflow-x: hidden;
+}
+
+@layer components {
+  .screen-container {
+    @apply min-h-screen max-w-[400px] mx-auto bg-black flex flex-col p-5;
+  }
+
+  .nft-card {
+    @apply relative w-full rounded-card overflow-hidden transition-transform duration-200 active:scale-[0.98] hover:scale-[1.02];
+  }
+
+  .card-label {
+    @apply text-[12px] font-medium uppercase tracking-[0.1em] text-white/70 mb-1;
+  }
+
+  .card-title {
+    @apply text-[20px] font-semibold leading-tight;
+  }
+
+  .card-desc {
+    @apply text-[14px] text-white/60 mt-1;
+  }
+
+  /* Core Palette Classes */
+  .bg-card-blue { @apply bg-cardBlue text-white; }
+  .bg-card-purple { @apply bg-cardPurple text-white; }
+  .bg-card-green { @apply bg-cardGreen text-black; }
+  .bg-card-red { @apply bg-cardRed text-white; }
+  .bg-card-beige { @apply bg-cardBeige text-black; }
+  .bg-card-dark { @apply bg-dark text-white border border-white/10; }
+  .bg-card-black { @apply bg-black text-white border border-white/20; }
+}
+
+/* Custom scrollbar for brutalist feel */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #000;
+}
+::-webkit-scrollbar-thumb {
+  background: #222;
+  border-radius: 2px;
+}
+
+/* Animations - Strict Fade/Slide */
+.fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
